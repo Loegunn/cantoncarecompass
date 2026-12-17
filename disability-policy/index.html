@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 廣州市殘疾人政策大全 · CantonCareCompass</title>
+<style>
+:root{--bg:#f4f6f5;--panel:#fff;--ink:#17211c;--muted:#66736c;--line:#dce4df;--brand:#1f6b4f;--brand-2:#e7f2ed;--warn:#9a6500;--warn-bg:#fff6de;--old:#5b5f8a;--old-bg:#eef0fa;--shadow:0 12px 35px rgba(25,58,43,.08);--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;line-height:1.7}
+header{padding:22px clamp(18px,4vw,58px);display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);background:rgba(244,246,245,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex-shrink:0}
+h1{margin:0;font-size:20px}
+.subtitle{color:var(--muted);font-size:13px}
+.back{margin-left:auto;font-size:13px;color:var(--brand);text-decoration:none;border:1px solid var(--brand);border-radius:999px;padding:7px 13px;white-space:nowrap}
+main{padding:24px clamp(18px,4vw,58px) 60px;max-width:1100px;margin:auto}
+.notice{background:var(--warn-bg);border:1px solid #f0dca6;border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:14px;color:#5e4500}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;font-size:13px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.t-ok{background:var(--brand-2);color:var(--brand)}
+.t-check{background:var(--warn-bg);color:var(--warn)}
+.t-old{background:var(--old-bg);color:var(--old)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tools input{flex:1 1 220px;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#fff}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:11px;cursor:pointer;font-weight:700;font-size:14px}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.cat{color:var(--muted);font-size:13px;margin-bottom:10px}
+.money{font-size:22px;font-weight:800;color:var(--brand);margin:6px 0 10px}
+dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:14.5px}
+dt{color:var(--muted);font-weight:700}
+dd{margin:0}
+ul{margin:0;padding-left:20px}
+.analysis{margin-top:12px;background:#f7faf8;border-left:4px solid var(--brand);padding:10px 14px;border-radius:8px;font-size:14px}
+.todo{margin-top:10px;background:var(--warn-bg);border-radius:8px;padding:10px 14px;font-size:14px;color:#5e4500}
+.src{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.src a{color:var(--brand);word-break:break-all}
+.empty{display:none;color:var(--muted);text-align:center;padding:30px}
+section.gaps h2{font-size:18px}
+footer{font-size:12.5px;color:var(--muted);text-align:center;padding:20px}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+@media print{header{position:static}.tools,.back{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">殘</div>
+  <div>
+    <h1>2026 廣州市殘疾人政策大全</h1>
+    <div class="subtitle">整理至 2026-12-17 · 社工初步篩查參考</div>
+  </div>
+  <a class="back" href="../">返回養老政策速查</a>
+</header>
+<main>
+  <div class="notice">
+    <b>使用前請留意：</b>呢版係根據網上公開搜尋結果整理，未逐份打開官方原文核對。金額同條件以官方文件同經辦部門為準。每張卡都標咗資料狀態同來源，未確認嘅內容會寫明「仍需確認」，唔會自行估算。
+  </div>
+  <div class="legend">
+    <span><span class="tag t-ok">已見官方文號</span> 搜尋結果引述政府文件，有文號同金額</span>
+    <span><span class="tag t-check">待核實</span> 只見媒體或第三方轉述</span>
+    <span><span class="tag t-old">舊文件參考</span> 文件較舊，現行效力未確認</span>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜尋：例如 低保、護理、兒童、地鐵…" />
+    <div id="chips"></div>
+  </div>
+  <div id="list"></div>
+  <div class="empty" id="empty">搵唔到相關政策。</div>
+
+  <section class="card gaps">
+    <h2>今次查唔到、需要再搵嘅項目</h2>
+    <ul>
+      <li>廣州市級殘疾人托養資助（日間照料、職康站、工療站）現行標準：只搵到海珠區 2019 年舊辦法，已於 2020-09-28 失效。</li>
+      <li>輔助器具適配資助金額：只知要先經廣州市殘疾人輔助器具服務中心做前置評估。</li>
+      <li>嚴重精神障礙患者服藥補助、監護人以獎代補：未搵到廣州 2026 年文件。</li>
+      <li>殘疾學生教育資助、困難殘疾人家庭無障礙改造：未搵到廣州 2026 年具體標準。</li>
+      <li>《黃埔區殘疾人扶助實施辦法》（穗埔殘聯規字〔2026〕1號）正文同各項金額。</li>
+      <li>廣州市《困難殘疾人生活補貼和重度殘疾人護理補貼實施辦法》（穗民規字〔2021〕9號）是否已修訂，以及護理補貼對象嘅等級細則。</li>
+    </ul>
+  </section>
+</main>
+<footer>本頁由社工自行整理，非官方渠道，僅作內部工作參考。資料整理自「CantonCareCompass」。</footer>
+
+<script>
+const P=[
+{id:"A1",cat:"生活保障",status:"ok",title:"困難殘疾人生活補貼",money:"每人每月 217 元（2026年1月起）",
+who:"廣州戶籍、持有效殘疾人證，屬城鄉低保家庭嘅殘疾人。已納入特困人員救助供養嘅，唔再享受呢項補貼。",
+how:["向戶籍所在街道（鎮）申請。","每年要做資格認定，廣東省 2026 年 4 月起辦理。","補貼每月 25 號前發放（荔灣區做法）。"],
+basis:["《廣東省財政廳 廣東省民政廳 廣東省殘疾人聯合會關於2026年提高我省殘疾人兩項補貼標準的通知》（粵財社〔2026〕19號）","廣州市財政局、民政局、殘聯轉發通知（穗財保〔2026〕24號）","《廣州市困難殘疾人生活補貼和重度殘疾人護理補貼實施辦法》（穗民規字〔2021〕9號）"],
+analysis:"2025 年標準係 209 元，2026 年加到 217 元。截至 2025 年 12 月底，全市有 3.34 萬人領取。",
+todo:"低保邊緣家庭殘疾人是否都包括在內，要睇穗民規字〔2021〕9號原文。有第三方文章話廣州「高於省標」，政府文件寫明係執行省標 217 元，以政府文件為準。",
+src:[["廣州市民政局：兩項補貼2025年發放情況和2026年標準","http://mzj.gz.gov.cn/zzfwzq/shgysyjs/content/post_10698564.html"],["廣州市財政局轉發通知","https://czj.gz.gov.cn/zzzs/zcwj/content/post_10707755.html"],["番禺區兩項補貼辦事指南（2026年4月）","http://www.panyu.gov.cn/gzpyqnj/attachment/8/8019/8019188/10800462.pdf"],["新快網：年度資格認定4月起辦理","https://www.xkb.com.cn/articleDetail/481238"]]},
+
+{id:"A2",cat:"生活保障",status:"ok",title:"重度殘疾人護理補貼",money:"每人每月 290 元（2026年1月起）",
+who:"廣州戶籍、持有效殘疾人證嘅重度殘疾人。一般包括一、二級殘疾人；三、四級智力或精神殘疾人是否包括，要睇廣州實施辦法原文。",
+how:["向戶籍所在街道（鎮）申請。","每年資格認定。","同困難殘疾人生活補貼可以同時領，合計每月 507 元（217＋290）。"],
+basis:["粵財社〔2026〕19號","穗財保〔2026〕24號","穗民規字〔2021〕9號"],
+analysis:"2025 年標準係 280 元。截至 2025 年 12 月底，全市有 12.22 萬人領取。兩項補貼全年發放約 4.92 億元。",
+todo:"有報道話國家新規鼓勵將三、四級精神同智力殘疾人納入護理補貼試點，廣州有冇落實未確認。",
+src:[["廣州市民政局：兩項補貼2026年標準","http://mzj.gz.gov.cn/zzfwzq/shgysyjs/content/post_10698564.html"],["廣州市財政局轉發通知","https://czj.gz.gov.cn/gkmlpt/content/10/10707/post_10707754.html"]]},
+
+{id:"A3",cat:"生活保障",status:"ok",title:"最低生活保障（低保）",money:"廣州城鄉低保標準：每人每月 1327 元",
+who:"家庭收入同財產符合規定嘅廣州戶籍家庭。成年無業重度殘疾人，生活困難、靠家庭供養、無法單獨立戶，可以參照「單人戶」申請低保。",
+how:["向戶籍所在街道（鎮）申請。","2026-08-01 起試行新嘅低保工作通知，有效期 1 年。"],
+basis:["《廣州市民政局 廣州市財政局關於印發我市2026年最低生活保障及相關社會救助標準的通知》（穗民〔2026〕78號）","《廣州市民政局關於進一步完善最低生活保障工作的通知（試行）》（穗民規字〔2026〕3號）","廣東省殘疾人「十五五」規劃（2026年11月）：成年無業重度殘疾人及三、四級智力或精神殘疾人可參照單人戶"],
+analysis:"省級公布嘅一類地區最低標準係 1206 元，廣州市級標準 1327 元較高，以市級為準。單人戶政策對「家人有收入但殘疾人自己無收入」嘅個案好重要。",
+todo:"低保邊緣認定線同特困人員供養標準 2026 年數字未查到（2025 年分別係 1963.5 元、2094.4 元）。媒體話《社會救助法》2026-07-01 起施行，未見原文，暫不採用。",
+src:[["廣州市民政局：2026年低保及社會救助標準通知","https://mzj.gz.gov.cn/gkmlpt/content/10/10832/post_10832952.html"],["穗民規字〔2026〕3號","https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsmzj/content/mpost_10886323.html"],["新華網：重度殘疾人參照單人戶申請低保","https://www.news.cn/politics/20260324/7dcb9e8641c44818ab03dda5a574bb48/c.html"],["大洋網：廣東殘疾人十五五規劃","https://news.dayoo.com/news/202611/11/171785_55022641.htm"]]},
+
+{id:"B1",cat:"辦證評殘",status:"ok",title:"首次評殘費用資助",money:"區級例子：白雲區每人上限 200 元",
+who:"自 2026 年 1 月 26 日起，唔可以單憑「第一次辦證」報銷評殘費。只限符合條件嘅本市戶籍特困人員、低保對象及低保邊緣家庭成員。",
+how:["評定前先向戶籍地街道（鎮）殘聯查詢資格。","要喺廣州市殘疾評定定點醫院評定。","外市戶籍喺廣州辦證，要向戶籍地殘聯查當地規定。"],
+basis:["廣州 2026 年新規（本站《廣東省殘疾人證申辦模擬》已收錄）","《白雲區2026年惠民事項清單》：首次辦證評定及必要檢查費用資助"],
+analysis:"呢個改動好容易令居民誤會。社工答問題時要先問清楚戶籍同經濟狀況。",
+todo:"各區上限唔同。南沙區舊細則寫最高 300 元，現時是否有效未確認。",
+src:[["白雲區2026年惠民事項清單","https://www.by.gov.cn/attachment/8/8059/8059490/10957787.pdf"],["本站：廣東省殘疾人證申辦模擬","../gd-card-practice/"]]},
+
+{id:"C1",cat:"醫療",status:"ok",title:"城鄉居民醫保參保資助",money:"未參保持證殘疾人：個人無需出資",
+who:"廣州戶籍持證殘疾人。未辦過參保手續嘅，可以由戶籍所在街鎮辦理集中資助，參加廣州市城鄉居民醫保。",
+how:["向戶籍所在街鎮辦理。","2027 年度居民醫保參保繳費由 10 月 31 日開始。"],
+basis:["廣州市醫療保障局 2026 年 5 月文章：持證殘疾人醫療救助（參保繳費資助、醫療費用救助）"],
+analysis:"作為對照：2026 年一般居民個人繳費 549 元，學生 413 元。",
+todo:"已參保殘疾人係咪都有資助、醫療費用救助嘅比例同上限，未查到。",
+src:[["廣州市醫療保障局","https://www.gz.gov.cn/zfjg/gzsylbzj/bmdt/content/post_10814111.html"]]},
+
+{id:"D1",cat:"康復",status:"ok",title:"殘疾兒童康復救助（廣東省）",money:"康復訓練每年最高約 2 萬元；人工耳蝸 15000 元/耳；肢體矯治 16000 元/人",
+who:"廣東省戶籍 0 至 6 歲視力、聽力、言語、智力、肢體殘疾兒童同孤獨症兒童。鼓勵有條件地區擴展到持廣東居住證兒童，或擴大到未滿 18 歲。",
+how:["康復訓練補貼最多 10 個月。","公益一類機構每人每月 1200 元；非公益一類機構每人每月 2000 元。","有緩學、休學證明嘅，年齡可延長 1 歲。","腦癱導致嚴重痙攣、關節畸形及脫位嘅肢體矯治，年齡為未滿 18 歲。"],
+basis:["《廣東省殘疾兒童康復救助實施辦法》（廣東省人民政府辦公廳），2026-07-01 起施行，有效期 5 年"],
+analysis:"廣州以前有「0 至 14 歲」康復項目，係 2016 年左右嘅舊表格。而家主要跟省辦法。",
+todo:"廣州市有冇市級細則將年齡擴大，未查到。",
+src:[["金羊網：廣東殘疾兒童康復訓練每年最高補貼2萬元","https://news.ycwb.com/ikimvkltko/content_54211361.htm"],["金羊網：人工耳蝸植入補貼","https://news.ycwb.com/ikimvkltkj/content_54206069.htm"],["深圳新聞網：每年10個月康復補貼","https://www.sznews.com/news/content/2026-07/01/content_32108068.htm"]]},
+
+{id:"D2",cat:"康復",status:"old",title:"成人康復資助及輔具適配",money:"金額未查到",
+who:"廣州持證殘疾人。",
+how:["按「服務申請、服務實施、結算申請、結算實施」次序辦理。","要適配輔具，先由廣州市殘疾人輔助器具服務中心出具前置評估意見表。","街鎮殘聯初審，區殘聯或第三方機構覆核。"],
+basis:["廣州市殘聯康復資助業務指引（未標年份）","穗財保〔2026〕41號：下達中央財政殘疾人事業發展補助資金 153.85 萬元，用於康復、就業、托養、輔具適配"],
+analysis:"流程有參考價值，但金額同項目清單要另外向區殘聯問。",
+todo:"現行資助項目同金額。",
+src:[["穗財保〔2026〕41號","http://www.zc.gov.cn/attachment/8/8050/8050458/10910231.pdf"],["康復資助業務指引","https://www.gz.gov.cn/attachment/7/7475/7475291/7044911.docx"]]},
+
+{id:"E1",cat:"就業",status:"check",title:"殘疾人就業創業扶持",money:"市殘聯 2026—2030 年專項扶持政策（金額待核實）",
+who:"個人：本地戶籍、持有效殘疾證、法定勞動年齡（男 60 歲、女 55 歲以下）、有勞動能力。單位：全市註冊、經營滿一年嘅企業、合作社、個體工商戶同社會組織。",
+how:["補貼方向包括就業安置、自主創業、輔助性就業。","「一戶一補」，同一主體多張執照只可揀一張申領。"],
+basis:["報道：市殘聯發布 2026—2030 年殘疾人就業創業專項扶持政策","舊《廣州市殘疾人就業創業扶助辦法》：參加殘聯職業培訓每人每天 30 元，最長 60 天；集中安置殘疾人佔在職員工 25% 以上且不少於 10 人，可獲社保單位部分補貼","2026/2027 屆畢業生求職創業補貼：殘疾人係對象之一，每人 3000 元，一次性"],
+analysis:"用人單位按比例安排殘疾人就業（舊辦法 1.5%），未達比例要繳殘疾人就業保障金。",
+todo:"2026—2030 年政策正式文號、超比例獎勵同自主創業補貼金額。",
+src:[["網易轉載報道","https://c.m.163.com/news/a/L0T449M60552FDTY.html"],["廣州市殘疾人就業創業扶助辦法","https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzscjrlhh/content/post_9839014.html"],["2027屆畢業生求職補貼","https://rsj.gz.gov.cn/ywzt/jycy/ggjyfw/tzgg/content/post_11064308.html"]]},
+
+{id:"F1",cat:"出行",status:"check",title:"乘車優惠",money:"地鐵：一、二級免費；三、四級半價",
+who:"持殘疾人證人士。非廣州戶籍要提供喺廣州嘅有效在讀證明或居住證。",
+how:["辦理殘疾人乘車優惠證：新辦唔收費，遺失補辦 25 元。","帶身份證原件、殘疾人證原件。","查詢電話：400-844-0001。","進地鐵站時可能要向職員出示證件。"],
+basis:["金羊網 2025 年 12 月：十五運會及殘特奧會紀念版殘疾人乘車優惠證","本地寶等生活網站轉述地鐵優惠"],
+analysis:"地鐵優惠等級劃分只見於生活網站，未見交通部門原文。",
+todo:"公交係咪同樣免費或半價；2026 年有冇改動。",
+src:[["金羊網：殘疾人乘車優惠證","https://news.ycwb.com/ikinvjitjk/content_53844414.htm"],["廣州本地寶：免費乘地鐵人群","https://m.gz.bendibao.com/jt/354424.html"]]},
+
+{id:"G1",cat:"區級政策",status:"check",title:"黃埔區殘疾人扶助實施辦法",money:"各項金額待核實",
+who:"黃埔區戶籍、持有效殘疾人證並符合相應條件嘅殘疾人。",
+how:["2026 年 12 月 11 日印發。","向黃埔區街道（鎮）殘聯查詢。"],
+basis:["《黃埔區殘疾人扶助實施辦法》（穗埔殘聯規字〔2026〕1號）"],
+analysis:"如果個案住黃埔，值得先查呢份最新區級文件。",
+todo:"扶助項目清單同金額。",
+src:[["黃埔區政府：文字解讀","http://www.hp.gov.cn/zwgk/zcjd/zcjd/content/post_11149479.html"]]}
+];
+const S={ok:["t-ok","已見官方文號"],check:["t-check","待核實"],old:["t-old","舊文件參考"]};
+const cats=["全部",...new Set(P.map(p=>p.cat))];let cur="全部";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const li=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+function render(){
+  const q=document.getElementById("q").value.trim();
+  const items=P.filter(p=>(cur==="全部"||p.cat===cur)&&(!q||JSON.stringify(p).includes(q)));
+  document.getElementById("list").innerHTML=items.map(p=>`<article class="card">
+    <h2>${esc(p.title)} <span class="tag ${S[p.status][0]}">${S[p.status][1]}</span></h2>
+    <div class="cat">${esc(p.cat)}</div>
+    <div class="money">${esc(p.money)}</div>
+    <dl><dt>適用對象</dt><dd>${esc(p.who)}</dd><dt>點樣辦</dt><dd>${li(p.how)}</dd><dt>政策依據</dt><dd>${li(p.basis)}</dd></dl>
+    <div class="analysis"><b>社工分析：</b>${esc(p.analysis)}</div>
+    <div class="todo"><b>仍需確認：</b>${esc(p.todo)}</div>
+    <div class="src">來源：${p.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("；")}</div>
+  </article>`).join("");
+  document.getElementById("empty").style.display=items.length?"none":"block";
+}
+document.getElementById("chips").innerHTML=cats.map(c=>`<button class="chip${c===cur?" active":""}" data-c="${c}">${c}</button>`).join("");
+document.getElementById("chips").addEventListener("click",e=>{const c=e.target.dataset.c;if(!c)return;cur=c;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.c===c));render();});
+document.getElementById("q").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
