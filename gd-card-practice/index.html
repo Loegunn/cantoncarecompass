@@ -602,8 +602,53 @@ body.practising #progress{padding-block:14px}
 .device .pTop .miniInfo{border-radius:17px}
 
 </style>
+<style>
+/* CantonCareCompass navigation */
+.cc-site{border-bottom:1px solid #dde7f4;background:#fff;color:#173456;font:500 1rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Microsoft YaHei",sans-serif}
+.cc-site *{box-sizing:border-box}
+.cc-row,.cc-mark,.cc-links,.cc-links a{display:flex;align-items:center}
+.cc-row{width:min(91%,1140px);min-height:70px;margin:auto;justify-content:space-between;gap:16px}
+.cc-site a{text-decoration:none;color:inherit}.cc-site a:focus-visible{outline:3px solid #bb6411;outline-offset:2px;border-radius:6px}
+.cc-mark{gap:10px;font-size:1.28rem;letter-spacing:-.035em;font-weight:750;white-space:nowrap}
+.cc-mark svg{width:39px;height:39px;flex:none;display:block}
+.cc-links{align-self:stretch;gap:clamp(12px,2.25vw,33px);justify-content:space-between}
+.cc-links a{justify-content:center;font-weight:600;align-self:stretch;min-height:44px;line-height:1.4;text-align:center;padding:3px 3px 0;border-bottom:3px solid transparent}
+.cc-links a[aria-current="page"]{color:#125dd1;border-color:#196be6}
+.cc-links a:hover{color:#125dd1;background:#f4f9ff}
+.cc-short,.cc-s{display:none}
+html[lang="zh-Hans"] .cc-site .cc-t{display:none}
+html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
+@media(max-width:900px){
+ .cc-site .cc-row{width:94%;gap:10px}
+ .cc-site .cc-mark{font-size:1.13rem;gap:7px}
+ .cc-site .cc-links{gap:9px;font-size:.925rem}
+}
+@media(max-width:765px){
+ .cc-site .cc-row,.big .cc-site .cc-row{flex-direction:column;gap:0;width:100%;padding:0 4%;min-height:0}
+ .cc-site .cc-mark{min-height:49px;justify-content:center}
+ .cc-site .cc-mark svg{width:29px;height:29px}
+ .cc-site .cc-links{gap:5px;flex-wrap:wrap;justify-content:space-between;font-size:.93rem}
+ .cc-site .cc-links a{padding-inline:1px}
+}
+@media(max-width:480px){
+ .cc-site .cc-short{display:inline}.cc-site .cc-long{display:none}
+ .cc-site .cc-links{font-size:.9rem}
+}
+@media(max-width:370px){
+ .cc-site .cc-links{font-size:.875rem;gap:0}
+ .big .cc-site .cc-links a{flex:auto}
+}
+@media print{.cc-site{display:none!important}}
+</style>
 </head>
 <body>
+<nav class="cc-site" aria-label="主要導覽">
+<div class="cc-row"><a class="cc-mark" href="../"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#145ed1"/><circle cx="20" cy="20" r="14" stroke="#c5e6ff" stroke-width="1.4"/><path d="M30 10 24 24 16 16Z" fill="white"/><path d="M10 30 16 16 24 24Z" fill="#5bf1d3"/><circle cx="20" cy="20" r="2.3" fill="#123f91"/></svg>CantonCareCompass</a>
+<div class="cc-links"><a href="../"><span class="cc-t">首頁</span><span class="cc-s" lang="zh-Hans">首页</span></a>
+<a href="../elderly-policy/"><span class="cc-t">長者政策</span><span class="cc-s" lang="zh-Hans">长者政策</span></a>
+<a href="../disability-policy/"><span class="cc-long"><span class="cc-t">殘疾人政策庫</span><span class="cc-s" lang="zh-Hans">残疾人政策库</span></span><span class="cc-short"><span class="cc-t">殘疾人政策</span><span class="cc-s" lang="zh-Hans">残疾人政策</span></span></a>
+<a href="../gd-card-practice/" aria-current="page"><span class="cc-long"><span class="cc-t">殘疾人證申辦模擬</span><span class="cc-s" lang="zh-Hans">残疾人证申办模拟</span></span><span class="cc-short"><span class="cc-t">辦證模擬</span><span class="cc-s" lang="zh-Hans">办证模拟</span></span></a>
+</div></div></nav>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <linearGradient id="mblue" x2=".8" y2="1"><stop stop-color="#72baff"/><stop offset="1" stop-color="#1e62e8"/></linearGradient>

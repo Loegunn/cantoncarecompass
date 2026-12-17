@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026 廣州市殘疾人政策大全 · CantonCareCompass</title>
+<title>2026 廣州市殘疾人政策庫 · CantonCareCompass</title>
 <style>
 :root{--bg:#f4f6f5;--panel:#fff;--ink:#17211c;--muted:#66736c;--line:#dce4df;--brand:#1f6b4f;--brand-2:#e7f2ed;--warn:#9a6500;--warn-bg:#fff6de;--old:#5b5f8a;--old-bg:#eef0fa;--shadow:0 12px 35px rgba(25,58,43,.08);--radius:18px}
 *{box-sizing:border-box}
@@ -12,7 +12,6 @@ header{padding:22px clamp(18px,4vw,58px);display:flex;align-items:center;gap:14p
 .logo{width:44px;height:44px;border-radius:14px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex-shrink:0}
 h1{margin:0;font-size:20px}
 .subtitle{color:var(--muted);font-size:13px}
-.back{margin-left:auto;font-size:13px;color:var(--brand);text-decoration:none;border:1px solid var(--brand);border-radius:999px;padding:7px 13px;white-space:nowrap}
 main{padding:24px clamp(18px,4vw,58px) 60px;max-width:1100px;margin:auto}
 .notice{background:var(--warn-bg);border:1px solid #f0dca6;border-radius:16px;padding:14px 18px;margin-bottom:18px;font-size:14px;color:#5e4500}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;font-size:13px}
@@ -40,17 +39,61 @@ ul{margin:0;padding-left:20px}
 section.gaps h2{font-size:18px}
 footer{font-size:12.5px;color:var(--muted);text-align:center;padding:20px}
 @media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
-@media print{header{position:static}.tools,.back{display:none}.card{box-shadow:none;break-inside:avoid}}
+@media print{header{position:static}.tools{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+<style>
+/* CantonCareCompass navigation */
+.cc-site{border-bottom:1px solid #dde7f4;background:#fff;color:#173456;font:500 1rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Microsoft YaHei",sans-serif}
+.cc-site *{box-sizing:border-box}
+.cc-row,.cc-mark,.cc-links,.cc-links a{display:flex;align-items:center}
+.cc-row{width:min(91%,1140px);min-height:70px;margin:auto;justify-content:space-between;gap:16px}
+.cc-site a{text-decoration:none;color:inherit}.cc-site a:focus-visible{outline:3px solid #bb6411;outline-offset:2px;border-radius:6px}
+.cc-mark{gap:10px;font-size:1.28rem;letter-spacing:-.035em;font-weight:750;white-space:nowrap}
+.cc-mark svg{width:39px;height:39px;flex:none;display:block}
+.cc-links{align-self:stretch;gap:clamp(12px,2.25vw,33px);justify-content:space-between}
+.cc-links a{justify-content:center;font-weight:600;align-self:stretch;min-height:44px;line-height:1.4;text-align:center;padding:3px 3px 0;border-bottom:3px solid transparent}
+.cc-links a[aria-current="page"]{color:#125dd1;border-color:#196be6}
+.cc-links a:hover{color:#125dd1;background:#f4f9ff}
+.cc-short,.cc-s{display:none}
+html[lang="zh-Hans"] .cc-site .cc-t{display:none}
+html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
+@media(max-width:900px){
+ .cc-site .cc-row{width:94%;gap:10px}
+ .cc-site .cc-mark{font-size:1.13rem;gap:7px}
+ .cc-site .cc-links{gap:9px;font-size:.925rem}
+}
+@media(max-width:765px){
+ .cc-site .cc-row,.big .cc-site .cc-row{flex-direction:column;gap:0;width:100%;padding:0 4%;min-height:0}
+ .cc-site .cc-mark{min-height:49px;justify-content:center}
+ .cc-site .cc-mark svg{width:29px;height:29px}
+ .cc-site .cc-links{gap:5px;flex-wrap:wrap;justify-content:space-between;font-size:.93rem}
+ .cc-site .cc-links a{padding-inline:1px}
+}
+@media(max-width:480px){
+ .cc-site .cc-short{display:inline}.cc-site .cc-long{display:none}
+ .cc-site .cc-links{font-size:.9rem}
+}
+@media(max-width:370px){
+ .cc-site .cc-links{font-size:.875rem;gap:0}
+ .big .cc-site .cc-links a{flex:auto}
+}
+@media print{.cc-site{display:none!important}}
 </style>
 </head>
 <body>
+<nav class="cc-site" aria-label="主要導覽">
+<div class="cc-row"><a class="cc-mark" href="../"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#145ed1"/><circle cx="20" cy="20" r="14" stroke="#c5e6ff" stroke-width="1.4"/><path d="M30 10 24 24 16 16Z" fill="white"/><path d="M10 30 16 16 24 24Z" fill="#5bf1d3"/><circle cx="20" cy="20" r="2.3" fill="#123f91"/></svg>CantonCareCompass</a>
+<div class="cc-links"><a href="../"><span class="cc-t">首頁</span><span class="cc-s" lang="zh-Hans">首页</span></a>
+<a href="../elderly-policy/"><span class="cc-t">長者政策</span><span class="cc-s" lang="zh-Hans">长者政策</span></a>
+<a href="../disability-policy/" aria-current="page"><span class="cc-long"><span class="cc-t">殘疾人政策庫</span><span class="cc-s" lang="zh-Hans">残疾人政策库</span></span><span class="cc-short"><span class="cc-t">殘疾人政策</span><span class="cc-s" lang="zh-Hans">残疾人政策</span></span></a>
+<a href="../gd-card-practice/"><span class="cc-long"><span class="cc-t">殘疾人證申辦模擬</span><span class="cc-s" lang="zh-Hans">残疾人证申办模拟</span></span><span class="cc-short"><span class="cc-t">辦證模擬</span><span class="cc-s" lang="zh-Hans">办证模拟</span></span></a>
+</div></div></nav>
 <header>
   <div class="logo">殘</div>
   <div>
-    <h1>2026 廣州市殘疾人政策大全</h1>
+    <h1>2026 廣州市殘疾人政策庫</h1>
     <div class="subtitle">整理至 2026-12-17 · 社工初步篩查參考</div>
   </div>
-  <a class="back" href="../">返回養老政策速查</a>
 </header>
 <main>
   <div class="notice">
