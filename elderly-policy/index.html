@@ -1675,11 +1675,33 @@ document.addEventListener("DOMContentLoaded",()=>{
   }catch(e){}
 });
 function extractFromText(text){
-  const t=toTraditional((text||"").trim());
-  const values={}, specials=[], needs=[], found=[], notes=[];
-  if(!t) return {values,specials,needs,found,notes};
-
-  const addFound=(label,value)=>found.push(`${label}：${value}`);
+  // Handle explicit negatives before looking for positive substrings such as
+  // 有廣州居住證 / 正常. A residence permit is not a residence statement.
+  const raw=toTraditional((text||"").normalize("NFKC").trim())
+    .replace(/\s*[\n\r;。!?，,；！？]\s*/g,"，").replace(/\s+/g,"")
+    .replace(/戶口/g,"戶籍").replace(/醫療保險/g,"醫保")
+    .replace(/冇/g,"沒有").replace(/唔係/g,"不是").replace(/唔使/g,"不用").replace(/唔/g,"不")
+    .replace(/無法自理|未能自理/g,"不能自理");
+  const values={}, specials=[], needs=[], found=[], notes=[], excluded=[];
+  const negative=new Set(), denied=[];
+  const mark=key=>()=>{negative.add(key);return "，"};
+  const segmented=raw
+    .replace(/(?:並非|非|不是|不屬於?|沒有|未有|無|不是屬於|不具備|沒)廣州市?(?:本地)?戶籍|(?:外地|外省|外市)戶籍|戶籍(?:不在|非|不是)廣州市?/g,mark("hukou"))
+    .replace(/(?:沒有|未有|未曾?|無|沒|不)(?:辦理|持有|持|辦過?|取得|具備|申領|有)?(?:有效的?)?(?:廣州市?)?(?:有效的?)?居住證|(?:廣州市?)?居住證(?:已經?|並非|是)?(?:過期|失效|無效|未辦理|不再有效|不有效|未續期|已註銷)/g,mark("permit"))
+    .replace(/(?:並非|非|不是|沒有|沒|不再|不|未)(?:在廣州市?(?:長期)?(?:常住|居住|生活)(?!證)|(?:常住|居住|住)(?:在|於)?廣州市?|廣州市?常住)|(?:常住地|居住地)(?:不在|非|不是)廣州市?/g,mark("resident"))
+    .replace(/(?:沒有|未有|無|沒|未參加|沒有參加|沒有購買|沒參加|不享受|未享受|未繳納)(?:廣州市?)?(?:職工|城鄉居民|居民)?醫保|(?:廣州市?)?(?:職工|城鄉居民|居民)?醫保(?:待遇|狀態)?(?:目前|已經?|暫時|是|為|並|:)*(?:不正常|並非正常|非正常|不是正常|異常|停保|斷繳|停繳|中斷|暫停|未參保|沒有參保|未在保|不在保|失效|未生效|未恢復正常)/g,mark("medical"));
+  // Keep the scope of a negation within its clause. A contrasting statement
+  // or a new positive request starts a fresh clause. Preserve 不能自理.
+  const t=segmented
+    .replace(/(?:但是?|然而|不過|而是|改為|只想|只需(?:要)?|僅需(?:要)?|另需(?:要)?|仍需(?:要)?|同時想|並需要)/g,"，")
+    .split("，").map(part=>{
+      const at=part.search(/(?:並非|並不|未必|否認|拒絕|不用|無需|無須|暫無|未有|沒有|沒|非|未(?!滿)|無(?!障礙|力|法)|不(?!能自理|足|便|到|適)|不適用)/);
+      if(at<0) return part;
+      denied.push(part.slice(at));
+      return part.slice(0,at);
+    }).join("，");
+  const deniedText=denied.join("，");
+  const addFound=(label,value)=>found.push(label+"："+value);
   const setValue=(key,value,label,display)=>{
     if(values[key]===undefined){values[key]=value;addFound(label,display);}
   };
@@ -1689,35 +1711,27 @@ function extractFromText(text){
   const addNeed=(value,display)=>{
     if(!needs.includes(value)){needs.push(value);addFound("服務需求",display);}
   };
+  const status=(key,label,yes,positive,negativeValue,positiveLabel,negativeLabel)=>{
+    if(negative.has(key) && yes){
+      notes.push(label+"的描述有衝突，請人手核對。");
+    }else if(negative.has(key)) setValue(key,negativeValue,label,negativeLabel);
+    else if(yes) setValue(key,positive,label,positiveLabel);
+  };
+  const age=t.match(/(?:^|[^\d.-])(\d+)(?:週歲|周歲|歲)/);
+  if(age && Number(age[1])<=130) setValue("age",Number(age[1]),"年齡",Number(age[1])+"歲");
+  else if(age) notes.push("年齡超出可填範圍，請核對年齡。");
 
-  const age=t.match(/(?:年齡|年齡)?\s*(\d{1,3})\s*(?:週歲|周歲|歲|歲)/);
-  if(age) setValue("age",Number(age[1]),"年齡",`${Number(age[1])}歲`);
+  const tianhe=/天河區?(?:本地)?戶籍|戶籍(?:地)?(?:在|為|是|:)?(?:廣州市?)?天河/.test(t);
+  status("hukou","戶籍",tianhe || /廣州市?[^，]{0,6}戶籍|戶籍(?:地)?(?:在|為|是|:)?廣州/.test(t),
+    tianhe?"tianhe":"guangzhou","non_gz",tianhe?"廣州市天河區戶籍":"廣州市其他區戶籍","非廣州市戶籍");
+  status("resident","廣州常住",/(?:常住|長期居住|現居|居住在|住在)(?:於|在)?廣州|廣州(?:市)?(?:常住|居住(?!證))/.test(t),
+    "yes","no","是","否");
+  status("permit","廣州居住證",/(?:持有|有|持)(?:有效的?)?廣州市?(?:有效的?)?居住證|居住證(?:仍|是)?有效/.test(t),
+    "yes","no","有效","沒有或已失效");
+  status("medical","廣州醫保待遇",/(?:廣州市?(?:職工|居民|城鄉居民)?醫保(?:待遇|狀態)?|醫保待遇)(?:目前|仍然|是|為|:)?(?:正常|在保)/.test(t),
+    "yes","no","正常","不正常");
+  if(denied.length) notes.push("已略過含否定語句的部分，請核對個案情況及服務需求。");
 
-  if(/非\s*(?:廣州|廣州)(?:市)?\s*(?:戶籍|戶籍)|外地\s*(?:戶籍|戶籍)|外省\s*(?:戶籍|戶籍)/.test(t)){
-    setValue("hukou","non_gz","戶籍","非廣州市戶籍");
-  }else if(/天河(?:區|區)?[^，。；,\n]{0,6}(?:戶籍|戶籍)|(?:戶籍|戶籍)[^，。；,\n]{0,6}天河(?:區|區)?/.test(t)){
-    setValue("hukou","tianhe","戶籍","廣州市天河區戶籍");
-  }else if(/(?:廣州|廣州)(?:市)?[^，。；,\n]{0,6}(?:戶籍|戶籍)|(?:戶籍|戶籍)[^，。；,\n]{0,6}(?:廣州|廣州)(?:市)?/.test(t)){
-    setValue("hukou","guangzhou","戶籍","廣州市其他區戶籍");
-  }
-
-  if(/不在\s*(?:廣州|廣州)(?:市)?\s*(?:常住|居住)|非\s*(?:廣州|廣州)(?:市)?\s*常住/.test(t)){
-    setValue("resident","no","廣州常住","否");
-  }else if(/(?:常住|長期居住|長期居住|現居|現居|居住在|住在)\s*(?:於|於)?\s*(?:廣州|廣州)|(?:廣州|廣州)(?:市)?\s*(?:常住|居住)/.test(t)){
-    setValue("resident","yes","廣州常住","是");
-  }
-
-  if(/(?:持有|有)\s*(?:廣州|廣州)(?:市)?(?:有效)?(?:居住證|居住證)|居住證有效|居住證有效/.test(t)){
-    setValue("permit","yes","廣州居住證","有效");
-  }else if(/沒有\s*(?:廣州|廣州)(?:市)?(?:居住證|居住證)|無\s*(?:廣州|廣州)(?:市)?(?:居住證|居住證)/.test(t)){
-    setValue("permit","no","廣州居住證","沒有");
-  }
-
-  if(/(?:廣州|廣州)(?:職工|職工|居民|城鄉居民|城鄉居民)?醫保[^，。；,\n]{0,5}(?:正常|在保)|醫保待遇正常|醫保待遇正常/.test(t)){
-    setValue("medical","yes","廣州醫保待遇","正常");
-  }else if(/醫保[^，。；,\n]{0,5}(?:停保|不正常)|醫保[^，。；,\n]{0,5}(?:停保|不正常)/.test(t)){
-    setValue("medical","no","廣州醫保待遇","不正常");
-  }
 
   const care=t.match(/(?:照護需求|照護需求|長護評估|長護評估|長護險評估|長護險評估)(?:等級|等級)?\s*(?:為|為|是|：|:)?\s*([1-5])\s*級/);
   if(care) setValue("careLevel",care[1],"照護／長護評估",`${care[1]}級`);
@@ -1734,7 +1748,7 @@ function extractFromText(text){
   else if(/獨居|獨居|一個人居住|一個人居住|單獨居住|單獨居住/.test(t)) setValue("living","alone","家庭情況","獨居");
   else if(/空巢/.test(t)) setValue("living","empty","家庭情況","空巢");
   else if(/純老家庭|純老家庭|家庭成員均為老人|家庭成員均為老人/.test(t)) setValue("living","elder_only","家庭情況","純老家庭");
-  else if(/與(?:子女|家人)同住|與(?:子女|家人)同住/.test(t)) setValue("living","with_family","家庭情況","與家人同住");
+  else if(/(?:與|和|跟|同)(?:子女|兒子|女兒|家人|配偶|父母|家屬)(?:一起)?同住/.test(t)) setValue("living","with_family","家庭情況","與家人同住");
 
   if(/目前(?:在)?(?:養老機構|養老機構|養老院|養老院)入住|入住(?:養老機構|養老機構|養老院|養老院)/.test(t)){
     setValue("location","institution","目前居住地點","養老機構");
@@ -1745,7 +1759,10 @@ function extractFromText(text){
   }
 
   if(/散居特困|特困供養|特困供養|特困人員|特困人員/.test(t)) setValue("economic","special_poor","經濟身份","散居特困／特困供養");
-  else if(/低保/.test(t)) setValue("economic","dibao","經濟身份","低保");
+  else if(/低保邊緣|低保邊沿|低邊家庭|最低生活保障邊緣/.test(t)){
+    notes.push("低保邊緣家庭與低保不同，經濟身份暫留空，請另行核對。");
+  }
+  else if(/低保|最低生活保障/.test(t)) setValue("economic","dibao","經濟身份","低保");
   else if(/低收入|低收家庭|低收老人/.test(t)) setValue("economic","low_income","經濟身份","低收入／低收");
   else if(/經濟困難|經濟困難/.test(t)) setValue("economic","economic_difficult","經濟身份","經濟困難");
 
@@ -1770,17 +1787,21 @@ function extractFromText(text){
   if(/殘疾軍人|殘疾軍人|老年退役軍人|老年退役軍人/.test(t)) addSpecial("veteran","殘疾軍人／退役軍人");
   if(/為廣州作出重大貢獻|為廣州作出重大貢獻|對廣州有重大貢獻|對廣州有重大貢獻/.test(t)) addSpecial("major_contribution","為廣州作重大貢獻");
 
-  if(/照護需求評估|照護需求評估|能力評估|能力評估|失能評估|失能評估/.test(t)) addNeed("assessment","能力／照護評估");
-  if(/家庭清潔|家庭清潔|上門清潔|上門清潔|上門助潔|上門助潔|助潔|助潔|助浴|生活照料|生活照顧|陪診|陪診|代購代辦|代購代辦|上門護理|上門護理/.test(t)) addNeed("homecare","上門生活照料");
-  if(/助餐|配餐|長者飯堂|長者飯堂|送餐/.test(t)) addNeed("meal","助餐／送餐");
-  if(/日間託管|日間託管|臨時託養|臨時託養|康復護理|康復護理|康復訓練|康復訓練|康復理療|康復理療/.test(t)) addNeed("daycare","託管／康復護理");
-  if(/長壽保健金|長壽保健金|銀齡安康|銀齡安康|高齡津貼|高齡津貼/.test(t)) addNeed("allowance","津貼／保險");
-  if(/長期護理保險|長期護理保險|長護險|長護險/.test(t)) addNeed("ltci","長期護理保險");
-  if(/適老化改造|適老化改造|安裝扶手|安裝扶手|防滑改造|適老衞浴|適老衞浴/.test(t)) addNeed("renovation","居家適老化改造");
-  if(/家庭養老牀位|家庭養老牀位/.test(t)) addNeed("bed","家庭養老牀位");
-  if(/公辦養老機構|公辦養老機構|民辦養老機構|民辦養老機構|養老院入住|養老院入住|入住養老院|入住養老院/.test(t)) addNeed("institution","養老機構入住");
-  if(/平安通|緊急呼援|緊急呼援|一鍵呼叫|一鍵呼叫/.test(t)) addNeed("emergency","平安通");
-  if(/健康管理|免費體檢|免費體檢|慢病管理|醫養結合|醫養結合/.test(t)) addNeed("health","健康管理");
+  function service(pattern,key,label){
+    if(pattern.test(t)) addNeed(key,label);
+    else if(pattern.test(deniedText)) excluded.push(key);
+  }
+  service(/照護需求評估|能力評估|失能評估/, "assessment","能力／照護評估");
+  service(/家庭清潔|上門清潔|上門助潔|助潔|助浴|生活照料|生活照顧|陪診|代購代辦|上門護理/, "homecare","上門生活照料");
+  service(/助餐|配餐|長者飯堂|送餐/, "meal","助餐／送餐");
+  service(/日間託管|臨時託養|康復護理|康復訓練|康復理療/, "daycare","託管／康復護理");
+  service(/長壽保健金|銀齡安康|高齡津貼/, "allowance","津貼／保險");
+  service(/長期護理保險|長護險/, "ltci","長期護理保險");
+  service(/適老化改造|安裝扶手|防滑改造|適老衞浴/, "renovation","居家適老化改造");
+  service(/家庭養老牀位/, "bed","家庭養老牀位");
+  service(/公辦養老機構|民辦養老機構|養老院入住|入住養老院/, "institution","養老機構入住");
+  service(/平安通|緊急呼援|一鍵呼叫/, "emergency","平安通");
+  service(/健康管理|免費體檢|慢病管理|醫養結合/, "health","健康管理");
 
   if(/枴杖|行動不便|行動不便|走路困難|走路困難|術後康復|術後康復|康復手術|康復手術/.test(t) && values.disability===undefined){
     notes.push("文字提到行動能力或術後康復情況，但不能據此直接判定失能、殘疾或照護需求等級；仍需正式評估或證明資料。");
@@ -1788,26 +1809,46 @@ function extractFromText(text){
   if(values.hukou!==undefined && values.resident===undefined){
     notes.push("「廣州戶籍」不等同於「目前在廣州常住」，常住情況仍需另行確認。");
   }
-  return {values,specials,needs,found,notes};
+  return {values,specials,needs,found,notes,excluded};
 }
 
-function fillValue(id,value,force=false){
-  const el=document.getElementById(id);
-  if(!el || value===undefined) return;
-  const isUnknown=el.tagName==="SELECT" ? el.value==="unknown" : el.value==="";
-  if(force || isUnknown) el.value=String(value);
+// Only keep manual overrides for edits to the same description. Each automatic
+// value, including every checkbox, is recomputed from the current text.
+const caseText=document.getElementById("caseText");
+const caseFields=[...document.querySelectorAll("#matcher select, #matcher input")];
+const manualFields=new Set();
+let previousText=caseText.value, replacingAll=false, extractTimer=null;
+const resultBox=document.getElementById("results");
+const initialResults=resultBox.innerHTML;
+const emptyExtraction={values:{},specials:[],needs:[]};
+let matchVisible=false;
+function invalidateMatch(){
+  if(matchVisible){
+    matchVisible=false;
+    resultBox.innerHTML=initialResults;
+    document.getElementById("resultCount").textContent="匹配結果";
+    if(isSimplified) convertNode(resultBox,TRAD2SIMP);
+  }
+}
+function writeField(el,ex){
+  if(el.type==="checkbox"){
+    el.checked=(el.name==="special"?ex.specials:ex.needs).includes(el.value);
+  }else{
+    el.value=String(ex.values[el.id]??(el.tagName==="SELECT"?"unknown":""));
+  }
+}
+function clearCaseFields(){
+  manualFields.clear();
+  for(const el of caseFields) writeField(el,emptyExtraction);
 }
 function applyExtraction(ex,force=false){
-  Object.entries(ex.values).forEach(([key,value])=>fillValue(key,value,force));
-  ex.specials.forEach(value=>{
-    const box=document.querySelector(`input[name="special"][value="${value}"]`);
-    if(box) box.checked=true;
-  });
-  ex.needs.forEach(value=>{
-    const box=document.querySelector(`input[name="need"][value="${value}"]`);
-    if(box) box.checked=true;
-  });
+  if(force) manualFields.clear();
+  for(const el of caseFields){
+    if(!manualFields.has(el)) writeField(el,ex);
+  }
+  if(manualFields.size) ex.notes.push("已保留人手修正的欄位。匹配以表格目前的選項為準。");
 }
+
 function showExtraction(ex,stateText){
   const box=document.getElementById("extractBox");
   const chips=document.getElementById("extractChips");
@@ -1826,28 +1867,19 @@ function showExtraction(ex,stateText){
   }
 }
 function runExtraction(force=false,stateText="已回填，可手動修正"){
-  const ex=extractFromText(document.getElementById("caseText").value);
+  clearTimeout(extractTimer);
+  const ex=extractFromText(caseText.value);
   applyExtraction(ex,force);
   showExtraction(ex,stateText);
+  if(isSimplified) convertNode(document.getElementById("extractBox"),TRAD2SIMP);
   return ex;
 }
-function parseText(p){
-  const ex=extractFromText(p.text);
-  for(const [key,value] of Object.entries(ex.values)){
-    if(key==="age"){
-      if(p.age===null) p.age=value;
-    }else if(p[key]==="unknown"){
-      p[key]=value;
-    }
-  }
-  p.special=[...new Set([...p.special,...ex.specials])];
-  p.needs=[...new Set([...p.needs,...ex.needs])];
-  return p;
-}
-function renderResults(){
-  let p=parseText(profile());
-  let filtered=policies;
-  if(p.needs.length) filtered=policies.filter(x=>x.category.some(c=>p.needs.includes(c)));
+function renderResults(excluded=[]){
+  // Match exactly what is visible in the form, including manual unchecks.
+  const p=profile();
+  const filtered=policies.filter(x=>p.needs.length
+    ? x.category.some(c=>p.needs.includes(c))
+    : x.category.some(c=>!excluded.includes(c)));
   const items=[];
   for(const policy of filtered){
     const r=policy.evaluate(p);
@@ -2000,28 +2032,62 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
   btn.classList.add("active");
   document.getElementById(btn.dataset.view).classList.add("active");
 }));
+function resetExtraction(){
+  clearTimeout(extractTimer);
+  const box=document.getElementById("extractBox");
+  box.hidden=true;
+  for(const id of ["extractChips","extractNote","extractState"]) document.getElementById(id).textContent="";
+  invalidateMatch();
+}
+for(const el of caseFields){
+  const recordEdit=()=>{
+    manualFields.add(el);
+    invalidateMatch();
+    if(caseText.value.trim()) runExtraction(false,"已人手修正，以表格為準");
+  };
+  el.addEventListener(el.type==="number"?"input":"change",recordEdit);
+}
+caseText.addEventListener("beforeinput",()=>{
+  replacingAll=caseText.value.length>0 && caseText.selectionStart===0 &&
+    caseText.selectionEnd===caseText.value.length;
+});
+caseText.addEventListener("input",()=>{
+  const current=caseText.value;
+  // Manual edits belong to this description. Preserve them while appending
+  // notes, never across a rewrite (including browser paste without beforeinput).
+  const appending=current.startsWith(previousText) && current.length>previousText.length;
+  const replaced=previousText.trim()
+    ? replacingAll || (current!==previousText && !appending)
+    : matchVisible && current.trim();
+  if(replaced) manualFields.clear();
+  previousText=current;
+  replacingAll=false;
+  resetExtraction();
+  // Remove old automatic data immediately, even when the next click is
+  // faster than the typing delay. Never reuse old results while editing.
+  for(const el of caseFields) if(!manualFields.has(el)) writeField(el,emptyExtraction);
+  if(current.trim()){
+    extractTimer=setTimeout(()=>runExtraction(false,"已自動識別；請核對下方欄位"),450);
+  }
+});
 document.getElementById("matchBtn").addEventListener("click",()=>{
-  runExtraction(false,"已自動回填並用於本次匹配");
-  renderResults();
+  const ex=runExtraction(false,"已自動回填並用於本次匹配");
+  const age=document.getElementById("age");
+  if(!age.reportValidity()){invalidateMatch();return;}
+  renderResults(ex.excluded);
+  matchVisible=true;
 });
 document.getElementById("extractBtn").addEventListener("click",()=>{
+  invalidateMatch();
   runExtraction(true,"已重新識別並回填");
 });
-let extractTimer=null;
-document.getElementById("caseText").addEventListener("input",()=>{
-  clearTimeout(extractTimer);
-  extractTimer=setTimeout(()=>runExtraction(false,"已自動識別；請核對下方欄位"),450);
-});
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  document.querySelectorAll("input[type=checkbox]").forEach(x=>x.checked=false);
-  document.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
-  document.querySelectorAll("input[type=number],textarea").forEach(x=>x.value="");
-  document.getElementById("results").innerHTML=`<div class="empty"><div><div class="empty-icon">⌕</div><strong>尚未進行匹配</strong><p>填寫左側資料後，系統會列出可能適用的政策、判斷依據及缺失資料。</p></div></div>`;
-  document.getElementById("resultCount").textContent="匹配結果";
-  document.getElementById("extractBox").hidden=true;
-  document.getElementById("extractChips").innerHTML="";
-  document.getElementById("extractNote").hidden=true;
+  resetExtraction();
+  clearCaseFields();
+  caseText.value=previousText="";
+  replacingAll=false;
 });
+
 document.getElementById("copyBtn").addEventListener("click",async()=>{
   const text=document.getElementById("results").innerText;
   try{await navigator.clipboard.writeText(text); alert("結果已複製");}
