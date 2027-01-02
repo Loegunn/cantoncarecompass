@@ -85,6 +85,95 @@ html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
 }
 @media print{.cc-site{display:none!important}}
 </style>
+<style>
+/* Policy directory */
+:root{--muted:#53655c;--warn:#815300}
+header{padding:18px max(4.5%,calc(50% - 570px))}
+main{max-width:1140px;width:91%;padding:18px 0 40px}
+button,input,textarea{font:inherit}
+button,summary{cursor:pointer}
+button{color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible,.policy:focus-visible{outline:3px solid #145ed1;outline-offset:3px}
+.guide{margin-bottom:18px;border:1px solid #eedfb7;border-radius:12px;background:#fff8e7;color:#705019;font-size:14px}
+.guide summary,.gaps summary{display:flex;align-items:center;gap:9px;list-style:none;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+.guide summary{padding:10px 14px}
+summary svg,.action svg,.icon svg,.category svg,.search svg{flex:none}
+summary:after{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:-4px 5px 0 auto}
+details[open]>summary:after{transform:rotate(225deg);margin-top:3px}
+.notice{padding:0 15px 10px;border:none;background:none;margin:0}
+.legend{padding:0 15px 13px;margin:0;gap:8px 16px;color:var(--ink)}
+.tools,.search,#chips,.row,.category,.action,.icon,.bar,.pager,.bottom,.look,.back{display:flex;align-items:center}
+.tools{gap:12px;margin-bottom:20px}
+.search{flex:1 0 240px;position:relative;min-width:0}
+.search svg{position:absolute;left:14px;color:var(--muted);pointer-events:none}
+.tools input{width:100%;min-width:0;flex:1;font-size:15px;padding:8px 10px 8px 42px;height:44px;color:inherit}
+#chips{flex-wrap:wrap;gap:6px}
+.chip{padding:7px clamp(10px,1.03vw,14px);min-height:42px;font-family:inherit}
+.chip:not(.active):hover,.icon:hover,.action:not(.primary):hover{background:var(--brand-2);color:var(--brand)}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.policy{display:flex;flex-direction:column;min-width:0;padding:19px 21px 16px;border-radius:18px;background:white;color:inherit;text-decoration:none;border:1px solid var(--line);box-shadow:0 3px 10px #163c2907;transition:box-shadow .18s,transform .18s,border-color .18s;scroll-margin-top:122px}
+.row,.look,.bar{justify-content:space-between;gap:8px}
+.category{gap:7px;font-size:13px;font-weight:650;color:var(--brand)}
+.category svg{box-sizing:content-box;padding:7px;background:var(--brand-2);border-radius:10px}
+.tag{font-size:12px;line-height:1.75;flex:none}
+.policy h2{margin:15px 0 5px;font-size:clamp(17px,1.46vw,20px);line-height:1.45}
+.benefit{color:var(--brand);font-size:17px;font-weight:700;line-height:1.45;min-height:35px;display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}
+.benefit b{font-size:25px;line-height:1.3;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.benefit small{font-size:14px;font-weight:600}
+.policy p{font-size:14px;color:var(--muted);line-height:1.65;margin:6px 0 15px;flex:1}
+.look{border-top:1px solid #e7ede9;padding-top:11px;font-size:14px;font-weight:650;color:var(--brand)}
+@media(hover:hover){.policy:hover{border-color:#74a891;transform:translateY(-3px);box-shadow:0 8px 20px #123b2912}}
+.gaps{margin:24px 0 0;padding:15px 18px;box-shadow:none;background:transparent;color:var(--muted);font-size:14px}
+.gaps summary{font-weight:700;font-size:15px}
+.gaps ul{margin-top:10px}
+#total{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Details */
+html:has(#drawer[open]){overflow:hidden}
+#drawer{padding:0;margin:0 0 0 auto;color:var(--ink);background:white;border:0;width:min(610px,90vw);max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;box-shadow:-12px 0 60px #0a281c20}
+#drawer[open]{display:flex;flex-direction:column;}
+#drawer::backdrop{background:rgba(12,36,25,.36)}
+html:has(#drawer[open]) header{backdrop-filter:none}
+.bar,.bottom{flex:none;padding:13px 24px;background:white;gap:10px}
+.bar{border-bottom:1px solid var(--line);font-size:14px}
+.pager{gap:6px}
+.icon,.action{justify-content:center;background:white;border:1px solid var(--line);border-radius:11px;min-width:40px;min-height:40px;padding:6px;color:var(--brand);font-weight:650;line-height:1.35}
+.icon:disabled{opacity:.35;cursor:default;background:white}
+#detailLang{margin-left:auto;padding:6px 11px}
+#pos{min-width:48px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+#detail{flex:1;min-height:0;padding:24px 28px;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#detail h2{font-size:23px;line-height:1.4;margin:18px 0 4px}
+#detail .money{font-size:20px;line-height:1.55;margin-bottom:16px}
+#detail h3{font-size:16px;margin:18px 0 5px}
+#detail p,#detail ul{font-size:15px;margin:0}
+#detail li+li{margin-top:5px}
+#detail .src{display:grid;gap:7px;font-size:14px;margin-top:0}
+.src a{text-underline-offset:3px;word-break:normal}
+.fine{color:var(--muted);font-size:13px;padding:11px 0;border-block:1px solid var(--line)}
+.bottom{border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.action{gap:8px;flex:1;min-height:46px;font-size:15px;border-color:#94b7a7}
+.primary{background:var(--brand);color:white;border-color:var(--brand)}
+.primary:hover{background:#14553c}
+#feedback:not(:empty){padding:9px 16px;background:var(--brand-2);color:#12553c;text-align:center;font-size:14px}
+#manual{display:block;border:1px solid var(--brand);width:94%;margin:8px auto 0;resize:vertical;font-size:16px;height:90px}
+#manual[hidden]{display:none}
+@media(max-width:1090px){.tools{flex-direction:column;align-items:stretch}.search{flex:auto}.chip{padding-inline:14px}.policy{padding:16px}#list{gap:14px}}
+@media(max-width:959px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}.policy h2{font-size:18px}}
+@media(max-width:765px){#drawer{width:100%}.bar,.bottom{padding-inline:15px}#detail{padding:18px}#detail h2{font-size:21px}.bar{padding-block:10px}}
+@media(max-width:620px){
+ header{padding:12px 4%;gap:9px}main{width:92%;padding-top:14px}
+ .guide,.tools{margin-bottom:13px}.guide summary{padding:9px 11px;font-size:13px}
+ .tools input{font-size:16px}.tools{gap:10px}
+ #chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .chip{padding:6px 0;font-size:14px;min-height:40px}
+ #list{grid-template-columns:minmax(0,1fr);gap:12px}
+ .policy{padding:15px 17px 12px}.policy h2{margin-top:10px}.policy p{margin:4px 0 10px}.look{padding-top:8px}
+ .category svg{padding:5px}.action{font-size:14px;gap:5px}
+}
+@media(max-width:360px){.bar,.bottom{padding-inline:10px;gap:6px}.chip{font-size:13px}.guide summary>svg{display:none}}
+@media(prefers-reduced-motion:reduce){#drawer[open]{animation:none}.policy{transition:none}}
+@media print{body:has(#drawer[open])>:not(dialog){display:none!important}#drawer[open]{display:block;position:static;width:auto;height:auto;overflow:visible;box-shadow:none}#drawer .bar,#drawer .bottom,#feedback,#manual,.look{display:none}#detail{overflow:visible}.policy{break-inside:avoid;box-shadow:none}html:has(#drawer[open]){overflow:visible}}
+</style>
 </head>
 <body>
 <nav class="cc-site" aria-label="主要導覽">
@@ -106,6 +195,8 @@ html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
   </button>
 </header>
 <main>
+  <details class="guide">
+    <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v7M12 6.5v2"/></svg><span>僅供初步篩查，部分資料待核實。查看說明</span></summary>
   <div class="notice">
     <b>使用前請留意：</b>呢版係根據網上公開搜尋結果整理，未逐份打開官方原文核對。金額同條件以官方文件同經辦部門為準。每張卡都標咗資料狀態同來源，未確認嘅內容會寫明「仍需確認」，唔會自行估算。
   </div>
@@ -114,15 +205,19 @@ html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
     <span><span class="tag t-check">待核實</span> 只見媒體或第三方轉述</span>
     <span><span class="tag t-old">舊文件參考</span> 文件較舊，現行效力未確認</span>
   </div>
+  </details>
   <div class="tools">
+    <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input id="q" type="search" placeholder="搜尋：例如 低保、護理、兒童、地鐵…" />
+    </label>
     <div id="chips"></div>
   </div>
+  <div id="total" role="status"></div>
   <div id="list"></div>
   <div class="empty" id="empty">搵唔到相關政策。</div>
 
-  <section class="card gaps">
-    <h2>今次查唔到、需要再搵嘅項目</h2>
+  <details class="card gaps">
+    <summary>今次查唔到、需要再搵嘅項目</summary>
     <ul>
       <li>廣州市級殘疾人托養資助（日間照料、職康站、工療站）現行標準：只搵到海珠區 2019 年舊辦法，已於 2020-09-28 失效。</li>
       <li>輔助器具適配資助金額：只知要先經廣州市殘疾人輔助器具服務中心做前置評估。</li>
@@ -131,10 +226,28 @@ html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
       <li>《黃埔區殘疾人扶助實施辦法》（穗埔殘聯規字〔2026〕1號）正文同各項金額。</li>
       <li>廣州市《困難殘疾人生活補貼和重度殘疾人護理補貼實施辦法》（穗民規字〔2021〕9號）是否已修訂，以及護理補貼對象嘅等級細則。</li>
     </ul>
-  </section>
+  </details>
 </main>
 <footer>本頁由社工自行整理，非官方渠道，僅作內部工作參考。資料整理自「CantonCareCompass」。</footer>
 
+<dialog id="drawer" aria-labelledby="policyName">
+  <div class="bar">
+    <div class="pager">
+      <button type="button" class="icon" id="prev"></button>
+      <span id="pos" aria-live="polite"></span>
+      <button type="button" class="icon" id="next"></button>
+    </div>
+    <button type="button" class="icon" id="detailLang"></button>
+    <button type="button" class="icon" id="close" autofocus></button>
+  </div>
+  <div id="detail" tabindex="0"></div>
+  <div id="feedback" role="status"></div>
+  <textarea id="manual" hidden readonly></textarea>
+  <div class="bottom">
+    <button type="button" class="action" id="share"></button>
+    <button type="button" class="action primary" id="copy"></button>
+  </div>
+</dialog>
 <script>
 const P=[
 {id:"A1",cat:"生活保障",status:"ok",title:"困難殘疾人生活補貼",money:"每人每月 217 元（2026年1月起）",
@@ -223,7 +336,7 @@ const cats=["全部",...new Set(P.map(p=>p.cat))];let cur="全部";
 const scriptKey="ccc_disability_script";
 const toggle=document.getElementById("scriptToggle");
 const query=document.getElementById("q");
-const chars=new Map(Array.from("並佔來係個僅價億優兒內兩冊別則創劃動務勞勵區參員問單嚴國執報奧學實審寫寶將專尋對導屆屬帶庫廣廳張復態憑應戶採揀換搵據擬擴攣數於時暫會東條業構標樣機檢歲殘況準滿濟灣為無營狀獎獨獲現產畢當痙療癱發監矯確礙節篩粵紀約納級細組結經網線緣緩練織繳續聞聯職聽脫腦舊華萬藥號蝸補見規視覽訂計訓註評詢試話認語誤請證護讀財費貼資車較載輔轉辦進運過達適遺邊鄉醫銷錄鎮鐵長門開間關難雲電頁項領題額類養體黃點齡",(ch,i)=>[ch,"并占来系个仅价亿优儿内两册别则创划动务劳励区参员问单严国执报奥学实审写宝将专寻对导届属带库广厅张复态凭应户采拣换揾据拟扩挛数于时暂会东条业构标样机检岁残况准满济湾为无营状奖独获现产毕当痉疗瘫发监矫确碍节筛粤纪约纳级细组结经网线缘缓练织缴续闻联职听脱脑旧华万药号蜗补见规视览订计训注评询试话认语误请证护读财费贴资车较载辅转办进运过达适遗边乡医销录镇铁长门开间关难云电页项领题额类养体黄点龄"[i]]));
+const chars=new Map(Array.from("並佔來係個僅價億優兒內兩冊別則創劃動務勞勵區參員問單嚴國執報奧學實審寫寶將專尋對導屆屬帶庫廣廳張復態憑應戶採揀換搵據擬擴攣數於時暫會東條業構標樣機檢歲殘況準滿濟灣為無營狀獎獨獲現產畢當痙療癱發監矯確礙節篩粵紀約納級細組結經網線緣緩練織繳續聞聯職聽脫腦舊華萬藥號蝸補製複見規視覽訂計訓註評詢試話詳認語誤說請證護讀財費貼資車較載輔轉辦連進運過達適選遺邊鄉醫銷錄鎮鐵長門閉開間閱關難雲電頁項領題額類養體黃點齡",(ch,i)=>[ch,"并占来系个仅价亿优儿内两册别则创划动务劳励区参员问单严国执报奥学实审写宝将专寻对导届属带库广厅张复态凭应户采拣换揾据拟扩挛数于时暂会东条业构标样机检岁残况准满济湾为无营状奖独获现产毕当痉疗瘫发监矫确碍节筛粤纪约纳级细组结经网线缘缓练织缴续闻联职听脱脑旧华万药号蜗补制复见规视览订计训注评询试话详认语误说请证护读财费贴资车较载辅转办连进运过达适选遗边乡医销录镇铁长门闭开间阅关难云电页项领题额类养体黄点龄"[i]]));
 const simplified=s=>s.replace(/[\u3400-\u9fff]/g,ch=>chars.get(ch)||ch);
 const wording={
   "呢版係根據網上公開搜尋結果整理，未逐份打開官方原文核對。金額同條件以官方文件同經辦部門為準。每張卡都標咗資料狀態同來源，未確認嘅內容會寫明「仍需確認」，唔會自行估算。":"本页根据网上公开搜索结果整理，尚未逐份核对官方原文。金额和条件以官方文件和经办部门公布的内容为准。每张卡片均标明资料状态及来源，未确认的内容标为“仍需确认”，不会自行估算。",
@@ -239,7 +352,7 @@ const wording={
   "社工答問題時":"社工解答时","戶籍同經濟":"户籍和经济","唔同":"不同",
   "係咪都":"是否也","比例同上限":"比例和上限","兒童同孤獨症":"儿童和孤独症",
   "係 2016":"是 2016","而家主要跟省辦法":"目前主要按省办法执行","有冇":"是否有",
-  "覆核":"复核","金額同項目":"金额和项目","向區殘聯問":"向区残联咨询","項目同金額":"项目和金额",
+  "連結":"链接","答覆":"答复","覆核":"复核","金額同項目":"金额和项目","向區殘聯問":"向区残联咨询","項目同金額":"项目和金额",
   "個體工商戶同":"个体工商户和","只可揀":"只能选择","獎勵同自主":"奖励和自主",
   "殘疾人係對象之一":"残疾人是对象之一","唔收費":"不收费","係咪":"是否",
   "呢份":"这份","清單同金額":"清单和金额","嘅":"的","喺":"在","「":"“","」":"”"
@@ -249,10 +362,6 @@ function hans(text){
   return simplified(text);
 }
 const normalize=s=>simplified(s.normalize("NFKC")).toLowerCase().replace(/\s+/g,"");
-const index=P.map(p=>{
-  const text=[p.title,p.cat,p.money,p.who,...p.how,...p.basis,p.analysis,p.todo,...p.src.map(s=>s[0]),S[p.status][1]].join("\n");
-  return normalize(text)+"\n"+normalize(hans(text));
-});
 function initialScript(){
   const requested=new URLSearchParams(location.search).get("lang")?.toLowerCase();
   if(["zh-hans","zh-cn","hans"].includes(requested)) return true;
@@ -263,7 +372,7 @@ let useHans=initialScript();
 const translate=text=>useHans?hans(text):text;
 const originalTitle=document.title;
 const staticText=[];
-for(const root of document.querySelectorAll("header .logo,header h1,.subtitle,.notice,.legend,#empty,.gaps,footer")){
+for(const root of document.querySelectorAll("header .logo,header h1,.subtitle,.guide,#empty,.gaps,footer")){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
     const node=walker.currentNode;
@@ -274,19 +383,189 @@ const originalHint=query.placeholder;
 
 const esc=s=>translate(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const li=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+// Preview text is keyed by the permanent policy ID, independent of sort order.
+const preview={
+  A1:["每人每月 217 元","廣州戶籍、持有效殘疾人證的低保家庭成員，已納入特困供養者除外。"],
+  A2:["每人每月 290 元","廣州戶籍、持有效殘疾人證的重度殘疾人，一般包括一、二級。"],
+  A3:["低保標準每人每月 1327 元","家庭收入及財產符合規定的廣州戶籍家庭，可查閱單人戶申請條件。"],
+  B1:["白雲區例子：每人上限 200 元","首次辦證不能直接報銷。限符合條件的本市戶籍特困、低保及低保邊緣家庭成員。"],
+  C1:["未參保者個人無需出資","廣州戶籍持證殘疾人，未辦過參保手續可向戶籍所在街鎮查詢。"],
+  D1:["康復訓練每年最高約 2 萬元","廣東省戶籍、符合條件的 0 至 6 歲兒童。部分項目的年齡限制不同。"],
+  D2:["資助金額仍需確認","廣州持證殘疾人，適配輔具需先取得前置評估意見。"],
+  E1:["就業安置及創業補貼待核實","符合條件的本地戶籍持證人士，以及在廣州註冊並經營滿一年的單位。"],
+  F1:["地鐵票價優惠待核實","持殘疾人證人士。非廣州戶籍另需提供在讀證明或居住證。"],
+  G1:["扶助項目及金額待核實","黃埔區戶籍、持有效殘疾人證並符合相應條件的殘疾人。"]
+};
+const index=P.map(p=>{
+  const text=[...preview[p.id],p.title,p.cat,p.money,p.who,...p.how,...p.basis,p.analysis,p.todo,...p.src.map(s=>s[0]),S[p.status][1]].join("\n");
+  return normalize(text)+"\n"+normalize(hans(text));
+});
+const paths={
+  "生活保障":"M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12Z M8 11l3 3 5-5",
+  "辦證評殘":"M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M6 15q2.5-4 5 0M10.5 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0M15 10h4m-4 4h3",
+  "醫療":"M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z",
+  "康復":"M2 12h5l3-7 4 14 3-7h5M4 8a5 5 0 0 1 8-4 5 5 0 0 1 8 4M5 16l7 6 7-6",
+  "就業":"M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V4h8v3M2 12q10 4 20 0M12 13v3",
+  "出行":"M5 6q0-3 3-3h8q3 0 3 3v9q0 3-3 3H8q-3 0-3-3ZM5 11h14M8 15h.5m7 0h.5M9 18l-3 4m9-4 3 4",
+  "區級政策":"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+  next:"M9 6l6 6-6 6",prev:"M15 6l-6 6 6 6",arrow:"M4 12h16m-6-6 6 6-6 6",
+  close:"M6 6l12 12M6 18 18 6",copy:"M9 9h12v12H9ZM5 15H3V3h12v2",
+  link:"M9 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M15 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"
+};
+const icon=(k,n=18)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const byId=id=>document.getElementById(id);
+const drawer=byId("drawer"),detail=byId("detail"),list=byId("list");
+const category=p=>`<div class="row"><span class="category">${icon(p.cat)}${esc(p.cat)}</span><span class="tag ${S[p.status][0]}">${esc(S[p.status][1])}</span></div>`;
+function policyURL(p){
+  const url=new URL(location.href);
+  url.search="";url.hash="";
+  url.searchParams.set("lang",document.documentElement.lang);
+  url.searchParams.set("policy",p.id);
+  return url.href;
+}
+function benefit(p){
+  const match=preview[p.id][0].match(/^(.*)每人每月 (\d+) 元$/);
+  return match?`<b>${match[2]}</b><small>${esc("元／人／月"+(match[1]?" · "+match[1]:""))}</small>`:esc(preview[p.id][0]);
+}
+let items=[],active=null,returnTo=null;
 function render(){
   const q=normalize(query.value);
-  const items=P.filter((p,i)=>(cur==="全部"||p.cat===cur)&&(!q||index[i].includes(q)));
-  document.getElementById("list").innerHTML=items.map(p=>`<article class="card">
-    <h2>${esc(p.title)} <span class="tag ${S[p.status][0]}">${esc(S[p.status][1])}</span></h2>
-    <div class="cat">${esc(p.cat)}</div>
+  items=P.filter((p,i)=>(cur==="全部"||p.cat===cur)&&(!q||index[i].includes(q)));
+  list.innerHTML=items.map(p=>`<a class="policy" data-id="${p.id}" href="${policyURL(p).replaceAll('&','&amp;')}" aria-haspopup="dialog">
+    ${category(p)}
+    <h2>${esc(p.title)}</h2>
+    <div class="benefit">${benefit(p)}</div>
+    <p>${esc(preview[p.id][1])}</p>
+    <span class="look">${esc("查看詳情")}${icon("arrow")}</span>
+  </a>`).join("");
+  byId("empty").style.display=items.length?"none":"block";
+  byId("total").textContent=translate("共 "+items.length+" 項政策");
+}
+const feedback=byId("feedback"),manual=byId("manual");
+let feedbackTimer,copyVersion=0;
+function clearCopy(){
+  copyVersion++;
+  clearTimeout(feedbackTimer);
+  feedback.textContent="";
+  manual.hidden=true;
+  manual.value="";
+}
+function showPolicy(p,keepScroll=false){
+  active=p;
+  clearCopy();
+  const scroll=keepScroll?detail.scrollTop:0;
+  const i=items.indexOf(p);
+  byId("pos").textContent=(i+1)+" / "+items.length;
+  byId("prev").disabled=i<=0;
+  byId("next").disabled=i===items.length-1;
+  document.title=translate(p.title+" · "+originalTitle);
+  detail.innerHTML=`${category(p)}
+    <h2 id="policyName">${esc(p.title)}</h2>
     <div class="money">${esc(p.money)}</div>
-    <dl><dt>${translate("適用對象")}</dt><dd>${esc(p.who)}</dd><dt>${translate("點樣辦")}</dt><dd>${li(p.how)}</dd><dt>${translate("政策依據")}</dt><dd>${li(p.basis)}</dd></dl>
-    <div class="analysis"><b>${translate("社工分析：")}</b>${esc(p.analysis)}</div>
-    <div class="todo"><b>${translate("仍需確認：")}</b>${esc(p.todo)}</div>
-    <div class="src">${translate("來源：")}${p.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("；")}</div>
-  </article>`).join("");
-  document.getElementById("empty").style.display=items.length?"none":"block";
+    <div class="fine">${esc("整理至 2026-12-17 · 僅供初步篩查，請以最新官方文件及經辦部門答覆為準。")}</div>
+    <h3>${esc("適用對象")}</h3><p>${esc(p.who)}</p>
+    <h3>${esc("如何辦理")}</h3>${li(p.how)}
+    <div class="todo"><b>${esc("仍需確認：")}</b>${esc(p.todo)}</div>
+    <div class="analysis"><b>${esc("社工分析：")}</b>${esc(p.analysis)}</div>
+    <h3>${esc("政策依據")}</h3>${li(p.basis)}
+    <h3>${esc("資料來源")}</h3>
+    <div class="src">${p.src.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`).join("")}</div>`;
+  if(!drawer.open) drawer.showModal();
+  detail.scrollTop=scroll;
+}
+function syncLocation(){
+  const id=new URLSearchParams(location.search).get("policy");
+  const p=P.find(p=>p.id===id);
+  if(p){
+    if(!items.includes(p)){cur="全部";query.value="";displayScript()}
+    showPolicy(p);
+    return;
+  }
+  if(!drawer.open)return;
+  clearCopy();
+  if(returnTo){
+    const url=new URL(location.href);
+    url.searchParams.set("lang",document.documentElement.lang);
+    history.replaceState(history.state,"",url);
+  }
+  drawer.close();
+  active=null;
+  document.title=translate(originalTitle);
+  const origin=returnTo&&list.querySelector('[data-id="'+returnTo+'"]');
+  (origin||query).focus({preventScroll:true});
+  returnTo=null;
+}
+list.addEventListener("click",e=>{
+  const card=e.target.closest(".policy");
+  if(!card||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  returnTo=card.dataset.id;
+  history.pushState({fromGrid:true},"",card.href);
+  syncLocation();
+});
+window.addEventListener("popstate",syncLocation);
+function closePolicy(){
+  if(history.state?.fromGrid){history.back();return}
+  const url=new URL(location.href);
+  url.searchParams.delete("policy");
+  history.replaceState(null,"",url);
+  syncLocation();
+}
+drawer.addEventListener("cancel",e=>{e.preventDefault();closePolicy()});
+drawer.addEventListener("click",e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)closePolicy()});
+byId("close").onclick=closePolicy;
+function step(direction){
+  const p=items[items.indexOf(active)+direction];
+  if(!p)return;
+  history.replaceState(history.state,"",policyURL(p));
+  showPolicy(p);
+}
+byId("prev").onclick=()=>step(-1);
+byId("next").onclick=()=>step(1);
+function summary(p){
+  return [
+    translate("【"+p.title+"】"+S[p.status][1]),
+    translate(p.money),
+    translate("適用對象："+p.who),
+    translate("辦理提示："+p.how.join(" ")),
+    translate("仍需確認："+p.todo),
+    translate("CantonCareCompass · 整理至 2026-12-17，僅供參考，請以最新官方文件及經辦部門答覆為準。"),
+    policyURL(p)
+  ].join("\n");
+}
+async function copyPolicy(linkOnly){
+  clearCopy();
+  const v=copyVersion;
+  const value=linkOnly?policyURL(active):summary(active);
+  let copied=false;
+  try{await navigator.clipboard.writeText(value);copied=true}catch{}
+  if(v!==copyVersion)return;
+  if(!copied){
+    manual.hidden=false;
+    manual.value=value;
+    manual.focus();
+    manual.select();
+    try{copied=document.execCommand("copy")}catch{}
+    if(!copied){feedback.textContent=translate("請選取下方文字並手動複製");return}
+    manual.hidden=true;
+    byId(linkOnly?"share":"copy").focus();
+  }
+  feedback.textContent=translate(linkOnly?"已複製分享連結":"已複製政策摘要及連結");
+  feedbackTimer=setTimeout(clearCopy,2500);
+}
+byId("copy").onclick=()=>copyPolicy(false);
+byId("share").onclick=()=>copyPolicy(true);
+function drawerLabels(){
+  for(const [id,label] of Object.entries({prev:"上一項",next:"下一項",close:"關閉詳情",copy:"複製摘要",share:"複製連結"})){
+    const btn=byId(id);
+    btn.innerHTML=icon(id==="share"?"link":id)+(btn.classList.contains("action")?esc(label):"");
+    btn.setAttribute("aria-label",translate(label));
+    btn.title=translate(label);
+  }
+  manual.setAttribute("aria-label",translate("手動複製"));
+  byId("detailLang").textContent=toggle.textContent.trim();
+  byId("detailLang").lang=toggle.lang;
+  byId("detailLang").title=toggle.title;
 }
 function displayScript(){
   document.documentElement.lang=useHans?"zh-Hans":"zh-Hant";
@@ -302,8 +581,10 @@ function displayScript(){
     '<button type="button" class="chip'+(c===cur?" active":"")+'" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+esc(c)+'</button>'
   ).join("");
   render();
+  drawerLabels();
+  if(active)showPolicy(active,true);
 }
-toggle.addEventListener("click",()=>{
+function changeScript(){
   useHans=!useHans;
   displayScript();
   const lang=document.documentElement.lang;
@@ -313,7 +594,8 @@ toggle.addEventListener("click",()=>{
     url.searchParams.set("lang",lang);
     history.replaceState(history.state,"",url);
   }catch{}
-});
+}
+toggle.onclick=byId("detailLang").onclick=changeScript;
 document.getElementById("chips").addEventListener("click",e=>{
   if(!e.target.dataset.c) return;
   cur=e.target.dataset.c;
@@ -326,6 +608,7 @@ document.getElementById("chips").addEventListener("click",e=>{
 });
 query.addEventListener("input",render);
 displayScript();
+syncLocation();
 </script>
 </body>
 </html>

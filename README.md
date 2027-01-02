@@ -5,8 +5,30 @@
 | 工具 | 用途 |
 | --- | --- |
 | [長者政策](https://loegunn.github.io/cantoncarecompass/elderly-policy/) | 根據個案情況初步篩選廣州養老服務政策 |
-| [殘疾人政策庫](https://loegunn.github.io/cantoncarecompass/disability-policy/) | 按類別或關鍵字查閱廣州市殘疾人政策及資料來源 |
+| [殘疾人政策庫](https://loegunn.github.io/cantoncarecompass/disability-policy/) | 按分類或關鍵字搵政策卡，查閱詳情、複製摘要同分享連結 |
 | [殘疾人證申辦模擬](https://loegunn.github.io/cantoncarecompass/gd-card-practice/) | 練習線上及現場申辦流程，不會提交正式申請 |
+
+## 廣州市殘疾人政策庫
+
+[繁體版](https://loegunn.github.io/cantoncarecompass/disability-policy/?lang=zh-Hant) · [简体版](https://loegunn.github.io/cantoncarecompass/disability-policy/?lang=zh-Hans) · [試開一張政策卡](https://loegunn.github.io/cantoncarecompass/disability-policy/?lang=zh-Hans&policy=A2)
+
+政策庫收錄 10 項政策，涵蓋生活保障、辦證評殘、醫療、康復、就業、出行同區級政策。現有資料整理至 **2026 年 12 月 17 日**，只供初步篩查。部分資料仍待核實，申請前請向經辦部門確認最新資格同金額。
+
+### 搵政策同睇詳情
+
+1. 揀分類，再輸入關鍵字。用「護理補貼」或「护理补贴」都搵到相關卡片，亦會搜尋詳情內文。
+2. 撳卡片睇適用對象、辦理方法、仍需確認事項、社工分析、政策依據同來源。電腦會喺右邊顯示詳情，手機會全屏顯示。
+3. 用左右箭嘴逐項睇篩選結果。撳右上角關閉掣或按 Esc 返回，會保留搜尋字、分類同瀏覽位置。
+
+### 分享俾居民或同事
+
+- **複製連結** 只複製目前政策嘅獨立網址。對方打開就見到該項詳情，毋須再搜尋。
+- **複製摘要** 會一併複製政策名稱、資料狀態、待遇、適用對象、辦理提示、待確認事項、整理日期同連結。貼出前記得核對內容。
+- 想分享簡體版，可以喺列表或詳情右上角先撳「简体」。摘要同連結會跟畫面語言，唔會包括搜尋字。瀏覽器會記住手動揀過嘅語言，指定語言嘅連結則以網址為準。
+- 如果瀏覽器限制自動複製，畫面會顯示文字框，方便手動複製。
+
+維護時請保留每條政策原有嘅 `id`，例如 `A2`。新增政策時，喺 `disability-policy/index.html` 嘅 `P` 加入完整資料，再喺 `preview` 用同一個新編號加入卡面摘要。調整排列次序唔會影響舊連結。
+
 
 ## 廣州養老政策速查使用說明
 
