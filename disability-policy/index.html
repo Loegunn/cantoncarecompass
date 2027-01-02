@@ -39,7 +39,13 @@ ul{margin:0;padding-left:20px}
 section.gaps h2{font-size:18px}
 footer{font-size:12.5px;color:var(--muted);text-align:center;padding:20px}
 @media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
-@media print{header{position:static}.tools{display:none}.card{box-shadow:none;break-inside:avoid}}
+#scriptToggle{margin-left:auto;display:inline-flex;gap:6px;align-items:center;justify-content:center;flex:none;min-height:42px;padding:6px 14px;border:1px solid var(--brand);border-radius:12px;background:white;color:var(--brand);cursor:pointer;line-height:1.3;font-family:inherit;font-weight:700;font-size:15px;white-space:nowrap}
+#scriptToggle:hover{background:var(--brand-2)}
+#scriptToggle:focus-visible{outline:3px solid #155ad0;outline-offset:3px}
+html[lang=zh-Hans] body,html[lang=zh-Hans] .cc-site{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+@media(max-width:600px){header{padding:14px 16px;gap:10px}h1{font-size:17px;line-height:1.4}.subtitle{font-size:12px;line-height:1.45;margin-top:4px}.logo{width:36px;height:36px;border-radius:11px}#scriptToggle{padding:5px 10px}}
+@media(max-width:430px){#scriptToggle svg{display:none}#scriptToggle{min-width:52px;padding:5px 8px}header{gap:8px;padding-inline:12px}h1{font-size:clamp(14px,4.25vw,17px)}}
+@media print{#scriptToggle{display:none}header{position:static}.tools{display:none}.card{box-shadow:none;break-inside:avoid}}
 </style>
 <style>
 /* CantonCareCompass navigation */
@@ -94,6 +100,10 @@ html[lang="zh-Hans"] .cc-site .cc-s{display:inline}
     <h1>2026 廣州市殘疾人政策庫</h1>
     <div class="subtitle">整理至 2026-12-17 · 社工初步篩查參考</div>
   </div>
+  <button type="button" id="scriptToggle" lang="zh-Hans" title="切换至简体中文">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M8 2v3m4 0C11 10 8 14 3 17M5 8c1 3 4 6 7 8m1 5 4.5-11L22 21m-7.5-4h6"/></svg>
+    <span>简体</span>
+  </button>
 </header>
 <main>
   <div class="notice">
@@ -209,26 +219,113 @@ src:[["黃埔區政府：文字解讀","http://www.hp.gov.cn/zwgk/zcjd/zcjd/cont
 ];
 const S={ok:["t-ok","已見官方文號"],check:["t-check","待核實"],old:["t-old","舊文件參考"]};
 const cats=["全部",...new Set(P.map(p=>p.cat))];let cur="全部";
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Original Traditional text is the source of truth. Never transliterate URLs or user input.
+const scriptKey="ccc_disability_script";
+const toggle=document.getElementById("scriptToggle");
+const query=document.getElementById("q");
+const chars=new Map(Array.from("並佔來係個僅價億優兒內兩冊別則創劃動務勞勵區參員問單嚴國執報奧學實審寫寶將專尋對導屆屬帶庫廣廳張復態憑應戶採揀換搵據擬擴攣數於時暫會東條業構標樣機檢歲殘況準滿濟灣為無營狀獎獨獲現產畢當痙療癱發監矯確礙節篩粵紀約納級細組結經網線緣緩練織繳續聞聯職聽脫腦舊華萬藥號蝸補見規視覽訂計訓註評詢試話認語誤請證護讀財費貼資車較載輔轉辦進運過達適遺邊鄉醫銷錄鎮鐵長門開間關難雲電頁項領題額類養體黃點齡",(ch,i)=>[ch,"并占来系个仅价亿优儿内两册别则创划动务劳励区参员问单严国执报奥学实审写宝将专寻对导届属带库广厅张复态凭应户采拣换揾据拟扩挛数于时暂会东条业构标样机检岁残况准满济湾为无营状奖独获现产毕当痉疗瘫发监矫确碍节筛粤纪约纳级细组结经网线缘缓练织缴续闻联职听脱脑旧华万药号蜗补见规视览订计训注评询试话认语误请证护读财费贴资车较载辅转办进运过达适遗边乡医销录镇铁长门开间关难云电页项领题额类养体黄点龄"[i]]));
+const simplified=s=>s.replace(/[\u3400-\u9fff]/g,ch=>chars.get(ch)||ch);
+const wording={
+  "呢版係根據網上公開搜尋結果整理，未逐份打開官方原文核對。金額同條件以官方文件同經辦部門為準。每張卡都標咗資料狀態同來源，未確認嘅內容會寫明「仍需確認」，唔會自行估算。":"本页根据网上公开搜索结果整理，尚未逐份核对官方原文。金额和条件以官方文件和经办部门公布的内容为准。每张卡片均标明资料状态及来源，未确认的内容标为“仍需确认”，不会自行估算。",
+  "搵唔到相關政策。":"未找到相关政策。",
+  "今次查唔到、需要再搵嘅項目":"仍需查证的项目",
+  "點樣辦":"如何办理","搜尋":"搜索","只搵到":"只查到","未搵到":"未查到",
+  "文號同金額":"文号和金额","正文同各項":"正文和各项","標準係":"标准为","分別係":"分别为",
+  "唔再享受呢項":"不再享受这项","加到":"提高到","要睇":"需查阅","文章話":"文章称","寫明係":"写明是",
+  "同困難殘疾人生活補貼可以同時領":"可与困难残疾人生活补贴同时领取",
+  "有報道話":"有报道称","精神同智力":"精神和智力","有冇落實未確認":"是否落实尚未确认",
+  "收入同財產":"收入和财产","好重要":"很重要","認定線同":"认定线和","媒體話":"媒体称",
+  "唔可以":"不能","要喺":"须在","呢個改動好容易令居民誤會":"这项调整容易引起居民误解",
+  "社工答問題時":"社工解答时","戶籍同經濟":"户籍和经济","唔同":"不同",
+  "係咪都":"是否也","比例同上限":"比例和上限","兒童同孤獨症":"儿童和孤独症",
+  "係 2016":"是 2016","而家主要跟省辦法":"目前主要按省办法执行","有冇":"是否有",
+  "覆核":"复核","金額同項目":"金额和项目","向區殘聯問":"向区残联咨询","項目同金額":"项目和金额",
+  "個體工商戶同":"个体工商户和","只可揀":"只能选择","獎勵同自主":"奖励和自主",
+  "殘疾人係對象之一":"残疾人是对象之一","唔收費":"不收费","係咪":"是否",
+  "呢份":"这份","清單同金額":"清单和金额","嘅":"的","喺":"在","「":"“","」":"”"
+};
+function hans(text){
+  for(const [from,to] of Object.entries(wording)) text=text.replaceAll(from,to);
+  return simplified(text);
+}
+const normalize=s=>simplified(s.normalize("NFKC")).toLowerCase().replace(/\s+/g,"");
+const index=P.map(p=>{
+  const text=[p.title,p.cat,p.money,p.who,...p.how,...p.basis,p.analysis,p.todo,...p.src.map(s=>s[0]),S[p.status][1]].join("\n");
+  return normalize(text)+"\n"+normalize(hans(text));
+});
+function initialScript(){
+  const requested=new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  if(["zh-hans","zh-cn","hans"].includes(requested)) return true;
+  if(["zh-hant","zh-tw","hant"].includes(requested)) return false;
+  try{return localStorage.getItem(scriptKey)==="zh-Hans"}catch{return false}
+}
+let useHans=initialScript();
+const translate=text=>useHans?hans(text):text;
+const originalTitle=document.title;
+const staticText=[];
+for(const root of document.querySelectorAll("header .logo,header h1,.subtitle,.notice,.legend,#empty,.gaps,footer")){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(node.data.trim()) staticText.push([node,node.data]);
+  }
+}
+const originalHint=query.placeholder;
+
+const esc=s=>translate(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const li=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
 function render(){
-  const q=document.getElementById("q").value.trim();
-  const items=P.filter(p=>(cur==="全部"||p.cat===cur)&&(!q||JSON.stringify(p).includes(q)));
+  const q=normalize(query.value);
+  const items=P.filter((p,i)=>(cur==="全部"||p.cat===cur)&&(!q||index[i].includes(q)));
   document.getElementById("list").innerHTML=items.map(p=>`<article class="card">
-    <h2>${esc(p.title)} <span class="tag ${S[p.status][0]}">${S[p.status][1]}</span></h2>
+    <h2>${esc(p.title)} <span class="tag ${S[p.status][0]}">${esc(S[p.status][1])}</span></h2>
     <div class="cat">${esc(p.cat)}</div>
     <div class="money">${esc(p.money)}</div>
-    <dl><dt>適用對象</dt><dd>${esc(p.who)}</dd><dt>點樣辦</dt><dd>${li(p.how)}</dd><dt>政策依據</dt><dd>${li(p.basis)}</dd></dl>
-    <div class="analysis"><b>社工分析：</b>${esc(p.analysis)}</div>
-    <div class="todo"><b>仍需確認：</b>${esc(p.todo)}</div>
-    <div class="src">來源：${p.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("；")}</div>
+    <dl><dt>${translate("適用對象")}</dt><dd>${esc(p.who)}</dd><dt>${translate("點樣辦")}</dt><dd>${li(p.how)}</dd><dt>${translate("政策依據")}</dt><dd>${li(p.basis)}</dd></dl>
+    <div class="analysis"><b>${translate("社工分析：")}</b>${esc(p.analysis)}</div>
+    <div class="todo"><b>${translate("仍需確認：")}</b>${esc(p.todo)}</div>
+    <div class="src">${translate("來源：")}${p.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("；")}</div>
   </article>`).join("");
   document.getElementById("empty").style.display=items.length?"none":"block";
 }
-document.getElementById("chips").innerHTML=cats.map(c=>`<button class="chip${c===cur?" active":""}" data-c="${c}">${c}</button>`).join("");
-document.getElementById("chips").addEventListener("click",e=>{const c=e.target.dataset.c;if(!c)return;cur=c;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.c===c));render();});
-document.getElementById("q").addEventListener("input",render);
-render();
+function displayScript(){
+  document.documentElement.lang=useHans?"zh-Hans":"zh-Hant";
+  document.title=translate(originalTitle);
+  document.querySelector(".cc-site").setAttribute("aria-label",useHans?"主要导航":"主要導覽");
+  for(const [node,text] of staticText) node.data=translate(text);
+  query.placeholder=translate(originalHint);
+  query.setAttribute("aria-label",useHans?"搜索政策":"搜尋政策");
+  toggle.lang=useHans?"zh-Hant":"zh-Hans";
+  toggle.querySelector("span").textContent=useHans?"繁體":"简体";
+  toggle.title=useHans?"切換至繁體中文":"切换至简体中文";
+  document.getElementById("chips").innerHTML=cats.map(c=>
+    '<button type="button" class="chip'+(c===cur?" active":"")+'" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+esc(c)+'</button>'
+  ).join("");
+  render();
+}
+toggle.addEventListener("click",()=>{
+  useHans=!useHans;
+  displayScript();
+  const lang=document.documentElement.lang;
+  try{localStorage.setItem(scriptKey,lang)}catch{}
+  try{
+    const url=new URL(location.href);
+    url.searchParams.set("lang",lang);
+    history.replaceState(history.state,"",url);
+  }catch{}
+});
+document.getElementById("chips").addEventListener("click",e=>{
+  if(!e.target.dataset.c) return;
+  cur=e.target.dataset.c;
+  for(const b of document.querySelectorAll(".chip")){
+    const active=b.dataset.c===cur;
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",String(active));
+  }
+  render();
+});
+query.addEventListener("input",render);
+displayScript();
 </script>
 </body>
 </html>
